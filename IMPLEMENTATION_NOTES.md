@@ -1,87 +1,57 @@
-# Flexi OSSD Challenge - Phase 1 Notes
+# Flexi OSSD Challenge - Notes
 
-## Current Architecture
+A static quiz game for the Flexi Academy expo booth. It runs on one device, with kids
+playing one after another. There is no build step: open `index.html`, or serve the folder.
+The live camera needs `localhost` or HTTPS; uploading a photo or skipping it always works.
 
-The app has been rebuilt as a static, data-driven game foundation.
+## Files
 
-- `index.html` is now a minimal shell with a single `#app` mount point.
-- `data.js` owns the starter grade/question catalog.
-- `styles.css` contains the refreshed responsive interface, reward view, and print certificate styles.
-- `script.js` owns the runtime: route rendering, game state, scoring, transitions, review, leaderboard, reward, and certificate flow.
+- `index.html`: the page shell.
+- `data.js`: the question bank.
+- `logic.js`: the rules, with no page access. Picking, shuffling, answers, scoring, leaderboard groups, and merging saved questions.
+- `art.js`: artwork drawn in code. The logo butterfly, the line lettering, and the flying butterflies.
+- `script.js`: screens and game flow.
+- `styles.css`: all styles, including print and reduced motion.
+- `tests/game.test.js`: automated tests. Run `node --test` in the project folder.
 
-No build step or package install is required yet. Open `index.html` directly, or serve the folder with any static file server.
+## Look and feel
 
-## Data Model
+Everything comes from the logo: one rounded line, sky blue, and orange.
 
-All starter grade content lives in `window.FLEXI_GRADE_CATALOG` inside `data.js`.
+- Each question draws part of the grade's butterfly. The last one finishes it, and it joins the player's flock.
+- The grade `color` in `data.js` is the colour of its butterfly.
+- `ART.lineText()` writes in the style of the logo. It only knows the letters listed in `art.js`, so use it for fixed titles and numbers, never for names or questions.
+- Changing screens closes and opens two wings like a book.
+- With reduced motion turned on in the system, nothing moves and no butterflies fly.
+- No fonts or libraries are downloaded, so it works offline.
 
-Each grade has:
+## Questions
 
-- `id`
-- `title`
-- `focus`
-- `color`
-- `questions`
+Each of the 12 grades has 8 questions: 3 math, 3 science, 2 English. A player gets 4 of them
+per grade, at least one from each subject. The next player gets different ones where possible.
+Options and match choices are shuffled for every run.
 
-Supported question types:
+Types are `choice`, `fill`, and `match`. In `data.js`, `choice()` takes the correct answer first.
 
-- `choice`
-- `fill`
-- `match`
+## Tracks and scoring
 
-The renderer is generic, so adding a question should only require editing grade data rather than creating a new grade-specific function.
+- Fast Track (`challenge`): every grade from the starting grade to Grade 12.
+- Normal Track (`practice`): the starting grade only. Preselected for every new player.
+- 3 points on the first try, 2 on the second, then 1.
+- 1 bonus point from the third first-try answer in a row.
+- Skipped questions score 0, end the streak, and are counted separately.
 
-## Game State
+The leaderboard keeps the best 25 runs for each track and starting grade.
 
-The runtime tracks:
+## Saved on the device
 
-- student name
-- mode: `challenge` or `practice`
-- starting grade
-- current grade
-- current question
-- attempts
-- points
-- first-try answers
-- completed grades
-- elapsed time
+Everything is in localStorage under `flexi:v2:*`:
 
-Last setup and leaderboard entries are saved in localStorage under the `flexi:v2:*` keys.
+- `leaderboard`: finished runs.
+- `run`: the current run, for refresh and Resume. It expires after 12 hours. Photos are never stored.
+- `catalog`: the question bank once it has been edited in Settings, with the defaults each grade was edited from. Grades that were not edited follow `data.js`. For edited grades, Settings offers the newer questions.
 
-## Phase 1 Scope
+## Certificate
 
-Completed in Phase 1:
-
-- Static app shell
-- Hash routes: `home`, `game`, `results`, `leaderboard`
-- Data-driven grade catalog for Grades 1-12
-- Reusable renderers for choice, fill, and matching questions
-- Scoring and first-try tracking
-- Timed challenge mode
-- One-grade practice mode
-- Local leaderboard
-- Responsive interface using existing local mascot/logo/background assets
-
-Completed in Phase 2:
-
-- Grade catalog extracted to `data.js`
-- Grade-complete transition screen
-- First-try streak tracking and streak bonus
-- Missed-question review summary
-- More visual Grade 1-12 journey track
-- Reward screen using local assets only
-- Printable certificate route with required selfie capture
-- Leaderboard entries now include first-try and streak context
-- Admin Pass button for operator-controlled grade bypasses; skipped prompts earn zero points and are recorded separately
-- Route transition overlay: Flexi happy flies from bottom-left to top-right, then the next page fades in
-- Certificate-only stamp. The image placeholder is the `CERTIFICATE_STAMP_IMAGE` constant near the top of `script.js`.
-
-Deferred:
-
-- Booth QR and event mode
-- Larger content bank per grade
-- Question randomization
-- Dedicated missed-question replay mode
-- Optional camera fallback/upload path for devices that block live camera access
-- Dedicated TypeScript/Vite project structure
-- Automated tests
+It can be printed with a selfie, an uploaded photo, or no photo. The stamp is set by
+`CERTIFICATE_STAMP_IMAGE` near the top of `script.js`. It prints on one A4 landscape page.

@@ -4,14 +4,19 @@
 	<meta charset="UTF-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 	<title>Flexi OSSD Challenge</title>
+	<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'-226%20-36%20452%20412'%20fill%3D'none'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%20stroke-width%3D'30'%3E%3Cg%20stroke%3D'%23009fc7'%3E%3Cpath%20id%3D'w'%20d%3D'M0%20166C-28%2096-95%2044-211%2048-150%20118-80%20190%200%20238-60%20274-120%20300-169%20311-169%20262-120%20236-79%20214'%2F%3E%3Cpath%20transform%3D'scale(-1%201)'%20d%3D'M0%20166C-28%2096-95%2044-211%2048-150%20118-80%20190%200%20238-60%20274-120%20300-169%20311-169%20262-120%20236-79%20214'%2F%3E%3C%2Fg%3E%3Cpath%20stroke%3D'%23f55a2c'%20d%3D'M-70%2030C-36%2042-12%2066%200%2093%2012%2066%2036%2042%2070%2030'%2F%3E%3C%2Fsvg%3E" />
 	<link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-	<main id="app" class="app" aria-live="polite"></main>
+	<canvas id="sky" aria-hidden="true"></canvas>
+	<main id="app" class="app"></main>
+	<div id="live" class="sr-only" aria-live="polite"></div>
 	<noscript>
 		<div class="noscript">This challenge needs JavaScript enabled.</div>
 	</noscript>
 	<script src="data.js" defer></script>
+	<script src="logic.js" defer></script>
+	<script src="art.js" defer></script>
 	<script src="script.js" defer></script>
 </body>
 </html>
